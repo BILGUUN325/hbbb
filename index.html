@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday!</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(120deg, #ffecd2, #fcb69f);
+        overflow: hidden;
+      }
+      h1 {
+        font-size: 24px;
+        margin-bottom: 30px;
+        color: #333;
+        line-height: 1.5;
+      }
+      button {
+        margin: 10px;
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: #ff6f91;
+        color: white;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #ff4d6d;
+      }
+      .emoji {
+        font-size: 50px;
+        position: absolute;
+        animation: floatUp 5s linear forwards;
+        cursor: pointer;
+        user-select: none;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-600px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Өнөөдөр таны хувьд ямар онцгой өдөр гэдгийг санаж байна уу?☺️🧏‍♀️</h1>
+    <button onclick="showMessage()">Тийм</button>
+    <button>Үгүй</button>
+
+    <script>
+      function showMessage() {
+        const h1 = document.querySelector("h1");
+        h1.textContent = `Мэдээж тийм шүү дээ
+Төрсөн өдрийн мэнд! 🥳🎉☺️
+Ингээд нэг нас нэмлээ.
+Хамт яриад суух тэр бүх үеүд минь үнэхээр хөөрхөн дурсамж болж үлдсээн.Таниар их бахархсан шүү. Заа тэгээд ажлаа сайн хийгээд хичээлээ сайн хийгээд хүсэл мөрөөдөлдөө заавал хүрээрэй. Аа тийн биеэ сайн бодоорой. Өөртөө хүсдэг хамгийн сайхан бүхнээ танд ч бас хүсье!🌸✨`;
+
+        document
+          .querySelectorAll("button")
+          .forEach((b) => (b.style.display = "none"));
+        document.body.style.background =
+          "linear-gradient(120deg, #fddb92, #d1fdff)";
+
+        // Random emoji animation
+        const emojis = ["🎂", "🎉", "🥳", "✨", "🎁", "🌟"];
+        setInterval(() => {
+          const span = document.createElement("span");
+          span.className = "emoji";
+          span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          span.style.left = Math.random() * 100 + "%";
+          span.style.fontSize = 20 + Math.random() * 30 + "px";
+          if (span.textContent === "🎂") {
+            span.onclick = () => {
+              window.location.href = "https://bilgune0253.github.io/-/";
+            }; // 🎂 дарвал шууд link
+          }
+          document.body.appendChild(span);
+          setTimeout(() => span.remove(), 5000);
+        }, 400);
+
+        // Confetti
+        setInterval(createConfetti, 200);
+      }
+
+      // Confetti function
+      function createConfetti() {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * 100 + "%";
+        conf.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        conf.style.width = conf.style.height = 5 + Math.random() * 10 + "px";
+        document.body.appendChild(conf);
+        let fall = 0;
+        const interval = setInterval(() => {
+          fall += 5;
+          conf.style.top = fall + "px";
+          if (fall > window.innerHeight) {
+            conf.remove();
+            clearInterval(interval);
+          }
+        }, 30);
+      }
+    </script>
+  </body>
+</html>
